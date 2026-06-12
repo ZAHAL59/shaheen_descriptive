@@ -1,0 +1,2286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orientrix · SDA Exam Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --border: #e5e7eb;
+      --border-soft: #f0f0f0;
+      --text: #111827;
+      --text-mid: #6b7280;
+      --text-faint: #9ca3af;
+      --accent: #0ecb8f;
+      --accent-dark: #0aaa78;
+      --accent-bg: #e8fdf5;
+      --accent-border: #c0f0de;
+      --danger: #ef4444;
+      --danger-bg: #fef2f2;
+      --warn: #f59e0b;
+      --warn-bg: #fffbeb;
+      --info: #3b82f6;
+      --info-bg: #eff6ff;
+      --purple: #7c6ff7;
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --radius-xs: 6px;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.07), 0 4px 12px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5
+    }
+
+    .app {
+      display: flex;
+      width: 100%;
+      min-height: 640px;
+      background: var(--bg);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg)
+    }
+
+    /* ── Sidebar ──────────────────────────────────────── */
+    .sidebar {
+      width: 210px;
+      min-width: 210px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column
+    }
+
+    .sb-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 16px;
+      border-bottom: 1px solid var(--border-soft)
+    }
+
+    .sb-logomark {
+      width: 34px;
+      height: 34px;
+      background: var(--accent);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .sb-logomark svg {
+      width: 18px;
+      height: 18px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round
+    }
+
+    .sb-logotext {
+      font-family: var(--font-head);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text)
+    }
+
+    .sb-nav {
+      padding: 10px 8px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px
+    }
+
+    .sb-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: var(--text-mid);
+      cursor: pointer;
+      transition: all .12s
+    }
+
+    .sb-item svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0
+    }
+
+    .sb-item:hover {
+      background: #f5f7fa;
+      color: var(--text)
+    }
+
+    .sb-item.active {
+      background: var(--accent-bg);
+      color: var(--accent-dark);
+      font-weight: 500
+    }
+
+    .sb-item.active svg {
+      stroke: var(--accent-dark)
+    }
+
+    .sb-bottom {
+      padding: 10px 8px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 2px
+    }
+
+    /* ── Main area ──────────────────────────────────────── */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 22px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0
+    }
+
+    .topbar-left {
+      font-size: 12.5px;
+      color: var(--text-faint)
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .top-btn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      font-family: var(--font-body)
+    }
+
+    .btn-sai {
+      background: var(--accent);
+      color: #fff
+    }
+
+    .btn-srch {
+      background: var(--purple);
+      color: #fff
+    }
+
+    .avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #e74c3c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+      font-family: var(--font-head)
+    }
+
+    .page {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 0
+    }
+
+    .screen {
+      display: none
+    }
+
+    .screen.active {
+      display: block
+    }
+
+    /* ── Role toggle ──────────────────────────────────── */
+    .role-bar {
+      display: flex;
+      background: #f0f2f5;
+      border-radius: 10px;
+      padding: 3px;
+      margin-bottom: 18px;
+      gap: 3px
+    }
+
+    .role-btn {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      background: transparent;
+      color: #777;
+      transition: all .15s;
+      font-family: var(--font-body)
+    }
+
+    .role-btn.on {
+      background: #fff;
+      color: var(--accent-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .08)
+    }
+
+    /* ── Badges & labels ──────────────────────────────── */
+    .ob {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--warn-bg);
+      border: 1px solid #fde68a;
+      border-radius: 100px;
+      padding: 3px 11px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #b45309;
+      margin-bottom: 14px
+    }
+
+    .ob svg {
+      width: 11px;
+      height: 11px;
+      stroke: #b45309;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round
+    }
+
+    .ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f0f0ff;
+      border: 1px solid #c4b5fd;
+      border-radius: 100px;
+      padding: 3px 11px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #5b21b6;
+      margin-bottom: 14px;
+      margin-left: 6px
+    }
+
+    /* ── Steps ──────────────────────────────────────── */
+    .steps {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px
+    }
+
+    .stp {
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .stp-n {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: var(--font-head)
+    }
+
+    .stp-l {
+      font-size: 11.5px
+    }
+
+    .stp-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      margin: 0 8px
+    }
+
+    .stp.done .stp-n {
+      background: var(--accent-bg);
+      color: var(--accent-dark)
+    }
+
+    .stp.on .stp-n {
+      background: var(--accent);
+      color: #fff
+    }
+
+    .stp.off .stp-n {
+      background: #f0f2f5;
+      color: #ccc
+    }
+
+    .stp.done .stp-l,
+    .stp.on .stp-l {
+      color: var(--text);
+      font-weight: 500
+    }
+
+    .stp.off .stp-l {
+      color: #ccc
+    }
+
+    /* ── Upload zone ──────────────────────────────────── */
+    .upz {
+      border: 1.5px dashed #d1d5db;
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all .15s;
+      margin-bottom: 12px
+    }
+
+    .upz:hover,
+    .upz.drag {
+      border-color: var(--accent);
+      background: #f8fffc
+    }
+
+    .upz-ico {
+      width: 36px;
+      height: 36px;
+      background: var(--accent-bg);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 8px
+    }
+
+    .upz-ico svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--accent-dark);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round
+    }
+
+    .upz-main {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 2px
+    }
+
+    .upz-hint {
+      font-size: 11.5px;
+      color: var(--text-faint)
+    }
+
+    .fchip {
+      background: var(--accent-bg);
+      border-radius: 8px;
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px
+    }
+
+    .fchip svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--accent-dark);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      flex-shrink: 0
+    }
+
+    .fchip-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
+    .fchip-sz {
+      font-size: 11px;
+      color: var(--text-faint);
+      white-space: nowrap
+    }
+
+    .fchip-x {
+      cursor: pointer;
+      color: var(--text-faint);
+      font-size: 16px;
+      line-height: 1;
+      flex-shrink: 0
+    }
+
+    /* ── API key field ──────────────────────────────────── */
+    .apikey-wrap {
+      background: var(--info-bg);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      margin-bottom: 12px
+    }
+
+    .apikey-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #1e40af;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 5px
+    }
+
+    .apikey-label svg {
+      width: 12px;
+      height: 12px;
+      stroke: #1e40af;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round
+    }
+
+    .apikey-row {
+      display: flex;
+      gap: 8px
+    }
+
+    .apikey-inp {
+      flex: 1;
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-family: var(--font-body);
+      color: var(--text);
+      background: #fff;
+      outline: none
+    }
+
+    .apikey-inp:focus {
+      border-color: var(--info)
+    }
+
+    .apikey-save {
+      padding: 7px 13px;
+      background: var(--info);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: var(--font-body)
+    }
+
+    .apikey-note {
+      font-size: 11px;
+      color: #1e40af;
+      margin-top: 5px;
+      opacity: .8
+    }
+
+    /* ── Buttons ──────────────────────────────────────── */
+    .btn-go {
+      width: 100%;
+      padding: 11px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background .15s;
+      font-family: var(--font-body)
+    }
+
+    .btn-go:hover {
+      background: var(--accent-dark)
+    }
+
+    .btn-go:disabled {
+      opacity: .4;
+      cursor: not-allowed
+    }
+
+    .btn-sec {
+      width: 100%;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text-mid);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 8px;
+      font-family: var(--font-body);
+      transition: background .15s
+    }
+
+    .btn-sec:hover {
+      background: #f5f7fa
+    }
+
+    /* ── Info box ──────────────────────────────────────── */
+    .ibox {
+      background: var(--info-bg);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #1e40af;
+      margin-bottom: 14px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      line-height: 1.5
+    }
+
+    .ibox svg {
+      width: 13px;
+      height: 13px;
+      stroke: #1e40af;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      flex-shrink: 0;
+      margin-top: 1px
+    }
+
+    /* ── Rubric cards ──────────────────────────────────── */
+    .rub-card {
+      background: #fafffe;
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      margin-bottom: 10px
+    }
+
+    .rub-qid {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 2px;
+      font-family: var(--font-head)
+    }
+
+    .rub-qtxt {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px
+    }
+
+    .rub-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 5px;
+      align-items: flex-start
+    }
+
+    .rub-lbl {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--accent-bg);
+      padding: 2px 8px;
+      border-radius: 100px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 1px
+    }
+
+    .rub-val {
+      font-size: 12px;
+      color: var(--text-mid);
+      line-height: 1.5
+    }
+
+    .kw-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px
+    }
+
+    .kw {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 100px;
+      background: var(--accent-bg);
+      color: #065f46;
+      font-weight: 500
+    }
+
+    /* ── Ok banner ──────────────────────────────────────── */
+    .ok-banner {
+      background: #d1fae5;
+      border: 1px solid #6ee7b7;
+      border-radius: var(--radius);
+      padding: 11px 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px
+    }
+
+    .ok-banner svg {
+      width: 17px;
+      height: 17px;
+      stroke: #065f46;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      flex-shrink: 0
+    }
+
+    .ok-banner-txt {
+      font-size: 13px;
+      font-weight: 500;
+      color: #065f46
+    }
+
+    /* ── Loading ──────────────────────────────────────── */
+    .load-wrap {
+      text-align: center;
+      padding: 50px 20px
+    }
+
+    .spin {
+      width: 36px;
+      height: 36px;
+      border: 3px solid #f0f0f0;
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: sp .75s linear infinite;
+      margin: 0 auto 14px
+    }
+
+    @keyframes sp {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .load-t {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 5px;
+      font-family: var(--font-head)
+    }
+
+    .load-s {
+      font-size: 12.5px;
+      color: var(--text-faint)
+    }
+
+    .load-prog {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 14px
+    }
+
+    .prog-pill {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 100px;
+      background: var(--border);
+      color: var(--text-faint);
+      transition: all .3s
+    }
+
+    .prog-pill.done {
+      background: var(--accent-bg);
+      color: var(--accent-dark);
+      font-weight: 500
+    }
+
+    /* ── Exam cards home ──────────────────────────────── */
+    .page-h {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+      font-family: var(--font-head)
+    }
+
+    .page-sub {
+      font-size: 13px;
+      color: var(--text-mid);
+      margin-bottom: 16px
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px
+    }
+
+    .ec {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      cursor: pointer;
+      transition: all .15s
+    }
+
+    .ec:hover,
+    .ec.hi {
+      border-color: var(--accent);
+      background: #fafffe;
+      box-shadow: 0 2px 8px rgba(14, 203, 143, .08)
+    }
+
+    .ec-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px
+    }
+
+    .ec-ico svg {
+      width: 19px;
+      height: 19px;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none
+    }
+
+    .ec-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2px;
+      font-family: var(--font-head)
+    }
+
+    .ec-desc {
+      font-size: 11.5px;
+      color: var(--text-faint)
+    }
+
+    .new-pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      background: var(--accent-bg);
+      color: var(--accent-dark);
+      padding: 2px 8px;
+      border-radius: 100px;
+      margin-top: 5px
+    }
+
+    /* ── Breadcrumb ──────────────────────────────────── */
+    .bc {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      margin-bottom: 14px;
+      color: #bbb
+    }
+
+    .bc svg {
+      width: 10px;
+      height: 10px;
+      stroke: #d1d5db;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round
+    }
+
+    .bc .cur {
+      color: var(--accent-dark);
+      font-weight: 500
+    }
+
+    .bc span[onclick] {
+      cursor: pointer
+    }
+
+    .bc span[onclick]:hover {
+      color: var(--text)
+    }
+
+    /* ── Exam header ──────────────────────────────────── */
+    .exam-hdr {
+      margin-bottom: 14px
+    }
+
+    .exam-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+      font-family: var(--font-head)
+    }
+
+    .etag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px
+    }
+
+    .etag {
+      font-size: 11.5px;
+      color: var(--text-mid);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg);
+      padding: 3px 8px;
+      border-radius: 100px
+    }
+
+    .etag svg {
+      width: 11px;
+      height: 11px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round
+    }
+
+    /* ── Published exam list (student) ──────────────── */
+    .pub-exam-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: all .15s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    .pub-exam-card:hover {
+      border-color: var(--accent);
+      background: #fafffe
+    }
+
+    .pub-exam-card.active-exam {
+      border-color: var(--accent);
+      background: var(--accent-bg)
+    }
+
+    .pec-left {}
+
+    .pec-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+      font-family: var(--font-head)
+    }
+
+    .pec-meta {
+      font-size: 12px;
+      color: var(--text-faint)
+    }
+
+    .pec-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px
+    }
+
+    .pec-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 100px
+    }
+
+    .pec-badge.live {
+      background: #d1fae5;
+      color: #065f46
+    }
+
+    .pec-badge.pending {
+      background: var(--warn-bg);
+      color: #92400e
+    }
+
+    .start-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-body);
+      white-space: nowrap
+    }
+
+    .no-exams {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-faint)
+    }
+
+    .no-exams svg {
+      width: 40px;
+      height: 40px;
+      stroke: #d1d5db;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      margin: 0 auto 10px;
+      display: block
+    }
+
+    .no-exams p {
+      font-size: 14px
+    }
+
+    /* ── Questions (student attend) ──────────────────── */
+    .q-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      margin-bottom: 12px
+    }
+
+    .q-num {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 4px;
+      font-family: var(--font-head)
+    }
+
+    .q-text {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 5px;
+      line-height: 1.4
+    }
+
+    .q-marks {
+      font-size: 11.5px;
+      color: var(--text-faint);
+      margin-bottom: 10px
+    }
+
+    .q-ans-area {
+      width: 100%;
+      min-height: 90px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: var(--font-body);
+      color: var(--text);
+      resize: vertical;
+      outline: none;
+      transition: border-color .15s;
+      line-height: 1.55
+    }
+
+    .q-ans-area:focus {
+      border-color: var(--accent)
+    }
+
+    .q-ans-area::placeholder {
+      color: #c4c9d1
+    }
+
+    .q-char-count {
+      font-size: 11px;
+      color: var(--text-faint);
+      text-align: right;
+      margin-top: 3px
+    }
+
+    /* ── Results ──────────────────────────────────────── */
+    .sc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 16px
+    }
+
+    .sc-big {
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      font-family: var(--font-head)
+    }
+
+    .sc-lbl {
+      font-size: 12px;
+      color: var(--text-faint);
+      margin-top: 4px
+    }
+
+    .grade-pill {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 8px
+    }
+
+    .sc-improve {
+      margin-top: 14px;
+      text-align: left;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 12px
+    }
+
+    .sc-improve-h {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-faint);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 6px;
+      font-family: var(--font-head)
+    }
+
+    .res-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 10px
+    }
+
+    .res-qid {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-transform: uppercase;
+      letter-spacing: .4px;
+      margin-bottom: 2px;
+      font-family: var(--font-head)
+    }
+
+    .res-qtxt {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 5px
+    }
+
+    .res-ans-preview {
+      font-size: 11.5px;
+      color: var(--text-mid);
+      background: var(--bg);
+      padding: 6px 10px;
+      border-radius: var(--radius-xs);
+      margin-bottom: 8px;
+      line-height: 1.4;
+      font-style: italic;
+      max-height: 50px;
+      overflow: hidden
+    }
+
+    .res-marks {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px
+    }
+
+    .res-big {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      font-family: var(--font-head)
+    }
+
+    .res-pct {
+      font-size: 11px;
+      color: var(--text-faint)
+    }
+
+    .sbar {
+      height: 4px;
+      background: var(--bg);
+      border-radius: 100px;
+      margin-bottom: 10px;
+      overflow: hidden
+    }
+
+    .sbar-f {
+      height: 100%;
+      border-radius: 100px;
+      transition: width .5s ease
+    }
+
+    .fb-lbl {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-faint);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 4px;
+      font-family: var(--font-head)
+    }
+
+    .fb-txt {
+      background: #f8f9fc;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xs);
+      padding: 9px 11px;
+      font-size: 12px;
+      color: #374151;
+      line-height: 1.6;
+      margin-bottom: 8px
+    }
+
+    .kw-found {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 100px;
+      background: var(--accent-bg);
+      color: #065f46;
+      display: inline-block;
+      margin: 2px 2px 0 0;
+      font-weight: 500
+    }
+
+    .kw-miss {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 100px;
+      background: var(--danger-bg);
+      color: #b91c1c;
+      display: inline-block;
+      margin: 2px 2px 0 0;
+      font-weight: 500
+    }
+
+    .improve-area {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: var(--radius-xs);
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #78350f;
+      line-height: 1.55;
+      margin-top: 4px
+    }
+
+    .improve-lbl {
+      font-size: 10px;
+      font-weight: 600;
+      color: #b45309;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 3px;
+      font-family: var(--font-head)
+    }
+
+    .full-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-body);
+      margin-top: 4px
+    }
+
+    .full-btn:hover {
+      background: var(--accent-dark)
+    }
+
+    /* ── Error toast ──────────────────────────────────── */
+    .err-box {
+      background: var(--danger-bg);
+      border: 1px solid #fca5a5;
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      font-size: 12.5px;
+      color: #b91c1c;
+      margin-bottom: 12px;
+      display: none;
+      line-height: 1.5
+    }
+
+    /* ── Teacher published success ──────────────────── */
+    .pub-success {
+      text-align: center;
+      padding: 44px 20px
+    }
+
+    .pub-ico {
+      width: 60px;
+      height: 60px;
+      background: #d1fae5;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px
+    }
+
+    .pub-ico svg {
+      width: 26px;
+      height: 26px;
+      stroke: #065f46;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round
+    }
+
+    /* ── Progress ring ──────────────────────────────── */
+    .prog-ring-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px
+    }
+
+    .prog-ring {
+      transform: rotate(-90deg)
+    }
+
+    .prog-ring-bg {
+      fill: none;
+      stroke: #e5e7eb;
+      stroke-width: 4
+    }
+
+    .prog-ring-fill {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 4;
+      stroke-linecap: round;
+      transition: stroke-dashoffset .5s ease;
+      stroke-dasharray: 138.23;
+      stroke-dashoffset: 138.23
+    }
+
+    /* ── Teacher Q answer zone indicator ──────────── */
+    .ans-count-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 14px
+    }
+
+    .ans-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 600;
+      color: #bbb;
+      cursor: pointer;
+      transition: all .15s;
+      font-family: var(--font-head)
+    }
+
+    .ans-dot.filled {
+      background: var(--accent-bg);
+      color: var(--accent-dark)
+    }
+
+    .ans-dot.current {
+      background: var(--accent);
+      color: #fff
+    }
+
+    /* ── Submit floating bar ──────────────────────── */
+    .submit-bar {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0
+    }
+
+    .submit-bar-left {
+      font-size: 12.5px;
+      color: var(--text-mid)
+    }
+
+    .submit-bar-left strong {
+      color: var(--text)
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="app">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sb-logo">
+        <div class="sb-logomark"><svg viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h10M4 18h13" />
+          </svg></div>
+        <span class="sb-logotext">SDA</span>
+      </div>
+      <div class="sb-nav">
+        <div class="sb-item" onclick="goHome()">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" />
+            <path d="M9 21V12h6v9" />
+          </svg>Home
+        </div>
+        <div class="sb-item"><svg viewBox="0 0 24 24">
+            <path d="M4 4h16v4H4zM4 12h16v4H4zM4 20h10" />
+            <circle cx="19" cy="20" r="2" />
+          </svg>Rapid Revision</div>
+        <div class="sb-item"><svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+          </svg>Learning</div>
+        <div class="sb-item active"><svg viewBox="0 0 24 24">
+            <rect x="4" y="2" width="16" height="20" rx="2" />
+            <path d="M8 7h8M8 11h8M8 15h4" />
+          </svg>Exam</div>
+      </div>
+      <div class="sb-bottom">
+        <div class="sb-item"><svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 8v4M12 16h.01" />
+          </svg>Help</div>
+        <div class="sb-item" id="profileItem"><svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+          </svg><span id="profileLabel">Profile</span></div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+      <div class="topbar">
+        <div class="topbar-left" id="tb-crumb">Exam</div>
+        <div class="topbar-right">
+          <button class="top-btn btn-sai"><svg
+              style="width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round"
+              viewBox="0 0 24 24">
+              <path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z" />
+            </svg>Shaheen AI</button>
+          <button class="top-btn btn-srch"><svg
+              style="width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round"
+              viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M16.5 16.5L21 21" />
+            </svg>Search</button>
+          <div class="avatar" id="avatarEl">SS</div>
+        </div>
+      </div>
+
+      <div class="page" id="page-area">
+
+        <!-- HOME ─────────────────────────────────────── -->
+        <div id="s-home" class="screen active">
+          <div class="page-h">Exam Hub</div>
+          <div class="page-sub">Create or attend AI-evaluated exams powered by Orientrix</div>
+          <div class="role-bar">
+            <button class="role-btn on" id="rb-s" onclick="setRole('student')">👤 Student View</button>
+            <button class="role-btn" id="rb-t" onclick="setRole('teacher')">🖥 Teacher View</button>
+          </div>
+
+          <!-- API Key setup -->
+          <div class="apikey-wrap" id="apikey-block">
+            <div class="apikey-label"><svg viewBox="0 0 24 24">
+                <path
+                  d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+              </svg>Gemini API Key</div>
+            <div class="apikey-row">
+              <input class="apikey-inp" id="apikey-inp" type="password"
+                placeholder="AIza... (paste your Gemini API key)" autocomplete="off">
+              <select id="model-sel"
+                style="border:1px solid #bfdbfe;border-radius:6px;padding:7px 8px;font-size:12px;font-family:var(--font-body);color:var(--text);background:#fff;outline:none;cursor:pointer">
+                <option value="gemini-2.5-flash">2.5 Flash ✓ free tier</option>
+                <option value="gemini-2.5-pro">2.5 Pro</option>
+                <option value="gemini-2.0-flash">2.0 Flash (if available)</option>
+                <option value="gemini-2.0-flash-lite">2.0 Flash Lite (if available)</option>
+              </select>
+              <button class="apikey-save" onclick="saveApiKey()">Save</button>
+            </div>
+            <div class="apikey-note" id="apikey-status">Key stored in memory only · <strong>gemini-2.5-flash</strong>
+              recommended for new API keys</div>
+          </div>
+
+          <div class="card-grid">
+            <div class="ec">
+              <div class="ec-ico" style="background:#eef2ff"><svg style="stroke:#534AB7" viewBox="0 0 24 24">
+                  <path d="M12 2l2 5h5l-4 3 1.5 5L12 12l-4.5 3L9 10 5 7h5z" />
+                </svg></div>
+              <div class="ec-name">Custom</div>
+              <div class="ec-desc">Build your own set</div>
+            </div>
+            <div class="ec">
+              <div class="ec-ico" style="background:#fffbeb"><svg style="stroke:#d97706" viewBox="0 0 24 24">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9z" />
+                </svg></div>
+              <div class="ec-name">Intensive</div>
+              <div class="ec-desc">High-difficulty practice</div>
+            </div>
+            <div class="ec">
+              <div class="ec-ico" style="background:#fdf2f8"><svg style="stroke:#9d174d" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 3" />
+                </svg></div>
+              <div class="ec-name">Timed</div>
+              <div class="ec-desc">Beat the clock</div>
+            </div>
+            <div class="ec hi" onclick="startDescriptive()">
+              <div class="ec-ico" style="background:var(--accent-bg)"><svg style="stroke:var(--accent-dark)"
+                  viewBox="0 0 24 24">
+                  <path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
+                </svg></div>
+              <div class="ec-name">Descriptive</div>
+              <div class="ec-desc">AI-evaluated answers</div>
+              <div class="new-pill">Live · Gemini AI</div>
+            </div>
+            <div class="ec">
+              <div class="ec-ico" style="background:#eff6ff"><svg style="stroke:#1d4ed8" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg></div>
+              <div class="ec-name">Topic Wise</div>
+              <div class="ec-desc">Focus on one chapter</div>
+            </div>
+            <div class="ec">
+              <div class="ec-ico" style="background:#fef2f2"><svg style="stroke:#b91c1c" viewBox="0 0 24 24">
+                  <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z" />
+                </svg></div>
+              <div class="ec-name">Mock Exam</div>
+              <div class="ec-desc">Full paper simulation</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TEACHER: STEP 1 Upload Question Paper ────── -->
+        <div id="s-t1" class="screen">
+          <div class="bc"><span onclick="goHome()">Exam</span><svg viewBox="0 0 24 24">
+              <path d="M9 18l6-6-6-6" />
+            </svg><span class="cur">Create Descriptive Exam</span></div>
+          <div>
+            <span class="ob"><svg viewBox="0 0 24 24">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9z" />
+              </svg>Orientrix AI</span>
+            <span class="ai-badge"><svg viewBox="0 0 24 24"
+                style="width:11px;height:11px;stroke:#5b21b6;fill:none;stroke-width:2;stroke-linecap:round">
+                <path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z" />
+              </svg>Gemini AI</span>
+          </div>
+          <div class="steps">
+            <div class="stp on">
+              <div class="stp-n">1</div>
+              <div class="stp-l">Upload paper</div>
+            </div>
+            <div class="stp-line"></div>
+            <div class="stp off">
+              <div class="stp-n">2</div>
+              <div class="stp-l">AI generates rubric</div>
+            </div>
+            <div class="stp-line"></div>
+            <div class="stp off">
+              <div class="stp-n">3</div>
+              <div class="stp-l">Publish for students</div>
+            </div>
+          </div>
+
+          <div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:4px;font-family:var(--font-head)">
+            Upload Question Paper</div>
+          <div style="font-size:12.5px;color:var(--text-mid);margin-bottom:14px">Gemini reads your PDF and
+            auto-generates a full marking rubric — keywords, scoring scheme, and criteria for each question.</div>
+
+          <div class="ibox"><svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v4M12 16h.01" />
+            </svg>Upload any question paper PDF. Gemini will extract all questions and build the rubric in seconds. Make
+            sure your Gemini API key is saved on the home screen.</div>
+
+          <div class="err-box" id="t1-err"></div>
+
+          <div class="upz" id="t1-drop" onclick="document.getElementById('t1inp').click()">
+            <div class="upz-ico"><svg viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12" />
+              </svg></div>
+            <div class="upz-main">Upload question paper PDF</div>
+            <div class="upz-hint">Click or drag & drop · Any descriptive exam PDF</div>
+          </div>
+          <input type="file" accept=".pdf" id="t1inp" style="display:none" onchange="t1File(this.files[0])">
+          <div id="t1-chip" style="display:none" class="fchip">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+              <path d="M14 2v6h6" />
+            </svg>
+            <span class="fchip-name" id="t1-name"></span><span class="fchip-sz" id="t1-sz"></span>
+            <span class="fchip-x" onclick="t1Clear()">×</span>
+          </div>
+          <button class="btn-go" id="t1-btn" disabled onclick="t1Analyse()">
+            <svg style="width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round"
+              viewBox="0 0 24 24">
+              <path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z" />
+            </svg>
+            Analyse with Gemini AI
+          </button>
+        </div>
+
+        <!-- TEACHER LOADING ──────────────────────────── -->
+        <div id="s-tload" class="screen">
+          <div class="load-wrap">
+            <div class="spin"></div>
+            <div class="load-t" id="tl-t">Reading your question paper…</div>
+            <div class="load-s" id="tl-s">Gemini is extracting questions</div>
+            <div class="load-prog" id="tl-prog"></div>
+          </div>
+        </div>
+
+        <!-- TEACHER STEP 2: Rubric Ready ──────────────── -->
+        <div id="s-t2" class="screen">
+          <div class="bc"><span onclick="goHome()">Exam</span><svg viewBox="0 0 24 24">
+              <path d="M9 18l6-6-6-6" />
+            </svg><span class="cur">Rubric Generated</span></div>
+          <div class="steps">
+            <div class="stp done">
+              <div class="stp-n">✓</div>
+              <div class="stp-l">Upload paper</div>
+            </div>
+            <div class="stp-line"></div>
+            <div class="stp done">
+              <div class="stp-n">✓</div>
+              <div class="stp-l">AI generates rubric</div>
+            </div>
+            <div class="stp-line"></div>
+            <div class="stp on">
+              <div class="stp-n">3</div>
+              <div class="stp-l">Publish for students</div>
+            </div>
+          </div>
+          <div class="ok-banner" id="rubric-banner">
+            <svg viewBox="0 0 24 24">
+              <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+            <div class="ok-banner-txt" id="rubric-banner-txt">Rubric generated! Review and publish below.</div>
+          </div>
+          <div id="rubric-list"></div>
+          <button class="btn-go" onclick="teacherPublish()">
+            <svg style="width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round"
+              viewBox="0 0 24 24">
+              <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 19-7z" />
+            </svg>
+            Publish Exam for Students
+          </button>
+        </div>
+
+        <!-- TEACHER PUBLISHED ──────────────────────── -->
+        <div id="s-t3" class="screen">
+          <div class="pub-success">
+            <div class="pub-ico">
+              <svg viewBox="0 0 24 24">
+                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            </div>
+            <div class="load-t" style="color:#065f46;margin-bottom:6px">Exam Published!</div>
+            <div class="load-s" id="t3-sub">Students can now select and attend this exam. Switch to Student View to try
+              it.</div>
+            <button class="btn-go" style="max-width:220px;margin:20px auto 0" onclick="goHome()">Back to Exam
+              Home</button>
+            <button class="btn-sec" style="max-width:220px;margin:0 auto" onclick="switchToStudentAfterPublish()">Switch
+              to Student View →</button>
+          </div>
+        </div>
+
+        <!-- STUDENT: SELECT EXAM ────────────────────── -->
+        <div id="s-s1" class="screen">
+          <div class="bc"><span onclick="goHome()">Exam</span><svg viewBox="0 0 24 24">
+              <path d="M9 18l6-6-6-6" />
+            </svg><span class="cur">Descriptive Exams</span></div>
+          <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px;font-family:var(--font-head)">
+            Available Exams</div>
+          <div style="font-size:12.5px;color:var(--text-mid);margin-bottom:16px">Select an exam to attend. Your answers
+            will be AI-evaluated with detailed feedback.</div>
+          <div id="s-exam-list"></div>
+          <div class="ibox" style="margin-top:8px"><svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v4M12 16h.01" />
+            </svg>Ask your teacher to publish an exam in Teacher View — it will appear here automatically.</div>
+        </div>
+
+        <!-- STUDENT: UPLOAD ANSWER PDF ───────────────── -->
+        <div id="s-s2" class="screen">
+          <div class="bc"><span onclick="show('s-s1');crumb('Descriptive Exams')">Exams</span><svg viewBox="0 0 24 24">
+              <path d="M9 18l6-6-6-6" />
+            </svg><span class="cur" id="s2-crumb">Submit Answers</span></div>
+          <div class="exam-hdr">
+            <div class="exam-title" id="s2-title">Exam</div>
+            <div class="etag-row" id="s2-meta"></div>
+          </div>
+          <div class="steps">
+            <div class="stp on">
+              <div class="stp-n">1</div>
+              <div class="stp-l">Upload answer PDF</div>
+            </div>
+            <div class="stp-line"></div>
+            <div class="stp off">
+              <div class="stp-n">2</div>
+              <div class="stp-l">AI evaluates</div>
+            </div>
+            <div class="stp-line"></div>
+            <div class="stp off">
+              <div class="stp-n">3</div>
+              <div class="stp-l">Results & feedback</div>
+            </div>
+          </div>
+
+          <!-- Student name -->
+          <div style="font-size:12.5px;font-weight:600;color:var(--text-mid);margin-bottom:6px">Student Name</div>
+          <input id="stu-name" type="text" placeholder="e.g. Arun Krishna"
+            style="width:100%;border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;font-size:13px;font-family:var(--font-body);color:var(--text);outline:none;margin-bottom:14px;transition:border-color .15s"
+            onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
+
+          <!-- Question list (read-only preview) -->
+          <div
+            style="font-size:12px;font-weight:600;color:var(--text-mid);margin-bottom:8px;display:flex;align-items:center;gap:6px">
+            <svg style="width:13px;height:13px;stroke:var(--accent-dark);fill:none;stroke-width:2;stroke-linecap:round"
+              viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+              <polyline points="14,2 14,8 20,8" />
+            </svg>
+            Exam Questions
+          </div>
+          <div id="s2-qpreview"
+            style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:14px;max-height:180px;overflow-y:auto;font-size:12px;color:var(--text-mid);line-height:1.7">
+          </div>
+
+          <div class="ibox"><svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v4M12 16h.01" />
+            </svg>Write your answers on paper or in a document, save as PDF, then upload below. Gemini will read each
+            answer and evaluate them against the rubric.</div>
+
+          <!-- PDF upload -->
+          <div class="upz" id="s2-drop" onclick="document.getElementById('s2inp').click()">
+            <div class="upz-ico"><svg viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12" />
+              </svg></div>
+            <div class="upz-main">Upload answer sheet PDF</div>
+            <div class="upz-hint">Handwritten or typed · Click or drag & drop</div>
+          </div>
+          <input type="file" accept=".pdf" id="s2inp" style="display:none" onchange="s2File(this.files[0])">
+          <div id="s2-chip" style="display:none" class="fchip">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+              <path d="M14 2v6h6" />
+            </svg>
+            <span class="fchip-name" id="s2-fname"></span><span class="fchip-sz" id="s2-fsz"></span>
+            <span class="fchip-x" onclick="s2Clear()">×</span>
+          </div>
+          <div class="err-box" id="s2-err"></div>
+        </div>
+
+        <!-- STUDENT LOADING ──────────────────────────── -->
+        <div id="s-sload" class="screen">
+          <div class="load-wrap">
+            <div class="spin"></div>
+            <div class="load-t" id="sl-t">Evaluating your answers…</div>
+            <div class="load-s" id="sl-s">Gemini AI is reviewing each response</div>
+            <div class="load-prog" id="sl-prog"></div>
+          </div>
+        </div>
+
+        <!-- STUDENT RESULTS ──────────────────────────── -->
+        <div id="s-sres" class="screen">
+          <div class="bc"><span onclick="goHome()">Exam</span><svg viewBox="0 0 24 24">
+              <path d="M9 18l6-6-6-6" />
+            </svg><span class="cur">Your Results</span></div>
+          <div class="ob"><svg viewBox="0 0 24 24">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9z" />
+            </svg>Orientrix · Evaluated by Gemini AI</div>
+          <div class="sc-card">
+            <div style="font-size:11px;color:var(--text-faint);margin-bottom:5px" id="sc-name">Student · Exam</div>
+            <div class="sc-big" id="sc-num">—</div>
+            <div class="sc-lbl" id="sc-total-lbl">out of — marks</div>
+            <div class="grade-pill" id="sc-grade"></div>
+            <div class="sc-improve" id="sc-improve-wrap" style="display:none">
+              <div class="sc-improve-h">Areas to focus on</div>
+              <div id="sc-improve-list"></div>
+            </div>
+          </div>
+          <div id="res-list"></div>
+          <button class="full-btn" onclick="goHome()">
+            <svg style="width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round"
+              viewBox="0 0 24 24">
+              <path d="M19 12H5M12 5l-7 7 7 7" />
+            </svg>
+            Back to Exam Home
+          </button>
+        </div>
+
+      </div><!-- end page -->
+
+      <!-- SUBMIT BAR (shown on s-s2) -->
+      <div class="submit-bar" id="submit-bar" style="display:none">
+        <div class="submit-bar-left" id="sb-info">Upload your answer sheet PDF above</div>
+        <button class="btn-go" style="width:auto;padding:9px 22px" id="sb-btn" disabled onclick="submitAnswers()">
+          <svg style="width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round"
+            viewBox="0 0 24 24">
+            <path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z" />
+          </svg>
+          Submit & Evaluate
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── State ────────────────────────────────────────────────────────────────────
+    let role = 'student';
+    let geminiModel = 'gemini-2.5-flash';
+    let geminiKey = '';
+    let tFile = null;
+    let publishedExams = [];   // [{title, rubric:[{id,q,marks,kw,scheme,criteria,subject}]}]
+    let currentExam = null;    // index in publishedExams
+    let studentAnswers = {};   // {q_id: answer_text}
+
+    // ── Role & nav ───────────────────────────────────────────────────────────────
+    function setRole(r) {
+      role = r;
+      document.getElementById('rb-s').className = 'role-btn' + (r === 'student' ? ' on' : '');
+      document.getElementById('rb-t').className = 'role-btn' + (r === 'teacher' ? ' on' : '');
+      document.getElementById('avatarEl').textContent = r === 'teacher' ? 'TR' : 'SS';
+      document.getElementById('avatarEl').style.background = r === 'teacher' ? '#7c6ff7' : '#e74c3c';
+      document.getElementById('profileLabel').textContent = r === 'teacher' ? 'Teacher' : 'Profile';
+    }
+
+    function crumb(t) { document.getElementById('tb-crumb').textContent = t; }
+
+    function show(id) {
+      ['s-home', 's-t1', 's-tload', 's-t2', 's-t3', 's-s1', 's-s2', 's-sload', 's-sres'].forEach(s => {
+        document.getElementById(s).classList.remove('active');
+      });
+      document.getElementById(id).classList.add('active');
+      document.getElementById('submit-bar').style.display = id === 's-s2' ? 'flex' : 'none';
+    }
+
+    function goHome() {
+      show('s-home'); crumb('Exam');
+    }
+
+    function startDescriptive() {
+      if (role === 'teacher') { show('s-t1'); crumb('Create Descriptive Exam'); }
+      else { renderExamList(); show('s-s1'); crumb('Descriptive Exams'); }
+    }
+
+    function switchToStudentAfterPublish() {
+      setRole('student');
+      document.getElementById('rb-s').className = 'role-btn on';
+      document.getElementById('rb-t').className = 'role-btn';
+      renderExamList(); show('s-s1'); crumb('Descriptive Exams');
+    }
+
+    // ── API Key ──────────────────────────────────────────────────────────────────
+    function saveApiKey() {
+      const k = document.getElementById('apikey-inp').value.trim();
+      if (!k) return;
+      geminiKey = k;
+      document.getElementById('apikey-inp').value = '';
+      geminiModel = document.getElementById('model-sel').value;
+      document.getElementById('apikey-status').innerHTML = '✓ Key saved · using <strong>' + geminiModel + '</strong>';
+      document.getElementById('apikey-status').style.color = '#065f46';
+    }
+
+    // ── Teacher: file upload ─────────────────────────────────────────────────────
+    function t1File(f) {
+      if (!f) return;
+      tFile = f;
+      document.getElementById('t1-name').textContent = f.name;
+      document.getElementById('t1-sz').textContent = (f.size / 1024).toFixed(1) + ' KB';
+      document.getElementById('t1-chip').style.display = 'flex';
+      document.getElementById('t1-btn').disabled = false;
+      document.getElementById('t1-err').style.display = 'none';
+    }
+    function t1Clear() {
+      tFile = null;
+      document.getElementById('t1-chip').style.display = 'none';
+      document.getElementById('t1-btn').disabled = true;
+      document.getElementById('t1inp').value = '';
+    }
+
+    async function t1Analyse() {
+      if (!geminiKey) {
+        showErr('t1-err', 'Please save your Gemini API key on the home screen first.');
+        return;
+      }
+      show('s-tload'); crumb('Analysing Question Paper…');
+      const msgs = [
+        ['Reading your question paper…', 'Sending PDF to Gemini AI'],
+        ['Extracting questions…', 'Identifying all questions and mark allocations'],
+        ['Building marking rubric…', 'Generating keywords, schemes, and criteria'],
+        ['Finalising rubric…', 'Almost ready'],
+      ];
+      let mi = 0;
+      const iv = setInterval(() => {
+        if (mi < msgs.length) {
+          document.getElementById('tl-t').textContent = msgs[mi][0];
+          document.getElementById('tl-s').textContent = msgs[mi][1];
+          mi++;
+        }
+      }, 2200);
+
+      try {
+        const b64 = await toB64(tFile);
+        const rubric = await geminiExtractRubric(b64);
+        clearInterval(iv);
+        renderRubric(rubric, tFile.name);
+        show('s-t2'); crumb('Rubric Generated');
+      } catch (e) {
+        clearInterval(iv);
+        show('s-t1'); crumb('Create Descriptive Exam');
+        showErr('t1-err', 'Gemini error: ' + e.message);
+      }
+    }
+
+    async function geminiExtractRubric(b64pdf) {
+      const prompt = `You are an expert examiner AI. Analyze this question paper PDF and extract ALL questions with a complete marking rubric.
+
+Return ONLY a valid JSON array (no markdown, no explanation) with this exact structure:
+[
+  {
+    "id": "Q1",
+    "subject": "Subject · Topic",
+    "q": "Full question text",
+    "marks": 5,
+    "kw": ["keyword1","keyword2","keyword3"],
+    "scheme": "e.g. 2 marks: definition | 3 marks: explanation",
+    "criteria": "What the evaluator should look for in the answer"
+  }
+]
+
+Rules:
+- Extract every question in the paper
+- id should be Q1, Q2, Q3, etc.
+- kw should be 3-6 key concepts/terms expected in a good answer
+- scheme should show how marks are split
+- criteria should be specific and helpful for evaluation
+- Return ONLY the JSON array, nothing else`;
+
+      const resp = await fetch(`https://generativelanguage.googleapis.com/v1/models/${geminiModel}:generateContent?key=${geminiKey}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{
+            parts: [
+              { inline_data: { mime_type: 'application/pdf', data: b64pdf } },
+              { text: prompt }
+            ]
+          }],
+          generationConfig: { temperature: 0.1, maxOutputTokens: 8192 }
+        })
+      });
+      if (!resp.ok) {
+        const e = await resp.json();
+        throw new Error(e.error?.message || 'Gemini API error ' + resp.status);
+      }
+      const data = await resp.json();
+      let text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      // strip markdown fences if any
+      text = text.replace(/```json|```/g, '').trim();
+      // Extract JSON array robustly
+      const s = text.indexOf('[');
+      const e = text.lastIndexOf(']');
+      if (s === -1 || e === -1) throw new Error('No JSON array in Gemini response');
+      text = text.slice(s, e + 1);
+      return JSON.parse(text);
+    }
+
+
+    function renderRubric(rubric, fileName) {
+      const examTitle = fileName.replace('.pdf', '').replace(/_/g, ' ');
+      document.getElementById('rubric-banner-txt').textContent =
+        `Gemini generated rubric for ${rubric.length} questions from "${examTitle}". Review and publish below.`;
+
+      // Store for publishing
+      window._pendingRubric = rubric;
+      window._pendingTitle = examTitle;
+
+      const list = document.getElementById('rubric-list');
+      list.innerHTML = '';
+      rubric.forEach(q => {
+        const kws = q.kw.map(k => `<span class="kw">${k}</span>`).join('');
+        const d = document.createElement('div');
+        d.className = 'rub-card';
+        d.innerHTML = `
+      <div class="rub-qid">${q.id} · ${q.subject || ''} · ${q.marks} mark${q.marks > 1 ? 's' : ''}</div>
+      <div class="rub-qtxt">${q.q}</div>
+      <div class="rub-row"><span class="rub-lbl">Scheme</span><span class="rub-val">${q.scheme}</span></div>
+      <div class="rub-row"><span class="rub-lbl">Criteria</span><span class="rub-val">${q.criteria}</span></div>
+      <div class="kw-row">${kws}</div>`;
+        list.appendChild(d);
+      });
+    }
+
+    function teacherPublish() {
+      const exam = { title: window._pendingTitle, rubric: window._pendingRubric };
+      publishedExams.push(exam);
+      const totalMarks = exam.rubric.reduce((s, q) => s + q.marks, 0);
+      document.getElementById('t3-sub').textContent =
+        `"${exam.title}" — ${exam.rubric.length} questions, ${totalMarks} marks total. Switch to Student View to attend.`;
+      show('s-t3'); crumb('Exam Published');
+    }
+
+    // ── Student: exam list ───────────────────────────────────────────────────────
+    function renderExamList() {
+      const el = document.getElementById('s-exam-list');
+      if (!publishedExams.length) {
+        el.innerHTML = `<div class="no-exams">
+      <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7h8M8 11h8M8 15h4"/></svg>
+      <p>No exams published yet.<br>Switch to Teacher View to create one.</p>
+    </div>`;
+        return;
+      }
+      el.innerHTML = '';
+      publishedExams.forEach((exam, i) => {
+        const totalMarks = exam.rubric.reduce((s, q) => s + q.marks, 0);
+        const d = document.createElement('div');
+        d.className = 'pub-exam-card';
+        d.innerHTML = `
+      <div class="pec-left">
+        <div class="pec-name">${exam.title}</div>
+        <div class="pec-meta">${exam.rubric.length} questions · ${totalMarks} marks</div>
+      </div>
+      <div class="pec-right">
+        <span class="pec-badge live">Live</span>
+        <button class="start-btn" onclick="startExam(${i})">Start Exam</button>
+      </div>`;
+        el.appendChild(d);
+      });
+    }
+
+    let sFile = null;
+
+    function startExam(idx) {
+      currentExam = idx;
+      sFile = null;
+      const exam = publishedExams[idx];
+      const totalMarks = exam.rubric.reduce((s, q) => s + q.marks, 0);
+
+      document.getElementById('s2-title').textContent = exam.title;
+      document.getElementById('s2-crumb').textContent = exam.title;
+      document.getElementById('s2-meta').innerHTML = `
+    <span class="etag"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>${exam.rubric.length} Questions</span>
+    <span class="etag"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/></svg>${totalMarks} Marks</span>`;
+
+      // Show question preview
+      const prev = document.getElementById('s2-qpreview');
+      prev.innerHTML = exam.rubric.map((q, i) =>
+        `<div style="padding:3px 0;border-bottom:1px dashed var(--border-soft)"><span style="font-weight:600;color:var(--accent-dark)">${q.id}</span> · ${q.q} <span style="color:var(--text-faint)">[${q.marks}m]</span></div>`
+      ).join('');
+
+      // Reset upload
+      s2Clear();
+      document.getElementById('stu-name').value = '';
+      document.getElementById('s2-err').style.display = 'none';
+      document.getElementById('sb-btn').disabled = true;
+      document.getElementById('sb-info').textContent = 'Upload your answer sheet PDF above';
+
+      crumb(exam.title);
+      show('s-s2');
+    }
+
+    // ── Student PDF upload ────────────────────────────────────────────────────────
+    function s2File(f) {
+      if (!f) return;
+      sFile = f;
+      document.getElementById('s2-fname').textContent = f.name;
+      document.getElementById('s2-fsz').textContent = (f.size / 1024).toFixed(1) + ' KB';
+      document.getElementById('s2-chip').style.display = 'flex';
+      document.getElementById('sb-btn').disabled = false;
+      document.getElementById('sb-info').textContent = f.name;
+      document.getElementById('s2-err').style.display = 'none';
+    }
+    function s2Clear() {
+      sFile = null;
+      document.getElementById('s2-chip').style.display = 'none';
+      document.getElementById('sb-btn').disabled = true;
+      const inp = document.getElementById('s2inp');
+      if (inp) inp.value = '';
+    }
+
+    async function submitAnswers() {
+      if (!geminiKey) { showErr('s2-err', 'Please save your Gemini API key on the home screen first.'); return; }
+      if (!sFile) { showErr('s2-err', 'Please upload your answer sheet PDF first.'); return; }
+      const exam = publishedExams[currentExam];
+      const stuName = document.getElementById('stu-name').value.trim() || 'Student';
+
+      show('s-sload'); crumb('Evaluating Answers…');
+      const msgs = [
+        ['Reading your answer sheet…', 'Gemini is extracting answers from the PDF'],
+        ['Matching answers to questions…', 'Applying the marking rubric per question'],
+        ['Scoring each response…', 'Checking keywords, criteria and scheme'],
+        ['Generating feedback…', 'Writing personalised feedback for each question'],
+      ];
+      let mi = 0;
+      const iv = setInterval(() => {
+        if (mi < msgs.length) {
+          document.getElementById('sl-t').textContent = msgs[mi][0];
+          document.getElementById('sl-s').textContent = msgs[mi][1];
+          mi++;
+        }
+      }, 2200);
+
+      try {
+        const b64 = await toB64(sFile);
+        const results = await geminiEvaluate(exam, b64, stuName);
+        clearInterval(iv);
+        renderResults(exam, results, stuName);
+        show('s-sres'); crumb('Results — ' + stuName);
+      } catch (e) {
+        clearInterval(iv);
+        show('s-s2'); crumb(exam.title);
+        showErr('s2-err', 'Evaluation error: ' + e.message);
+      }
+    }
+
+    async function geminiEvaluate(exam, b64pdf, stuName) {
+      const rubricSummary = exam.rubric.map(q =>
+        `${q.id}: "${q.q}" [${q.marks} marks] | Scheme: ${q.scheme} | Keywords: ${q.kw.join(', ')} | Criteria: ${q.criteria}`
+      ).join('\n');
+
+      const prompt = `You are an expert examiner evaluating a student's answer sheet PDF for the exam: "${exam.title}".
+
+The student's name is: ${stuName}
+
+MARKING RUBRIC (use this to evaluate each answer):
+${rubricSummary}
+
+Instructions:
+1. Read the student's answer sheet PDF carefully.
+2. Find the answer for each question ID listed above (Q1, Q2, etc.) — match by question number or content.
+3. Evaluate each answer against the rubric.
+4. Return ONLY a valid JSON array, no markdown, no explanation:
+
+[
+  {
+    "id": "Q1",
+    "awarded": 4,
+    "maxMarks": 5,
+    "answerSummary": "Brief 1-sentence summary of what the student wrote",
+    "feedback": "2-3 sentence constructive feedback: what was good, what was missing.",
+    "improve": "One specific actionable tip to improve this answer next time.",
+    "keywordsFound": ["keyword1","keyword2"],
+    "keywordsMissed": ["keyword3"]
+  }
+]
+
+Rules:
+- If an answer is missing/blank in the PDF, award 0 marks and say so in feedback.
+- awarded must be >= 0 and <= maxMarks (integer).
+- Be encouraging and fair.
+- Return ONLY the JSON array, nothing else.`;
+
+      const resp = await fetch(`https://generativelanguage.googleapis.com/v1/models/${geminiModel}:generateContent?key=${geminiKey}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{
+            parts: [
+              { inline_data: { mime_type: 'application/pdf', data: b64pdf } },
+              { text: prompt }
+            ]
+          }],
+          generationConfig: { temperature: 0.2, maxOutputTokens: 8192 }
+        })
+      });
+      if (!resp.ok) {
+        const e = await resp.json();
+        throw new Error(e.error?.message || 'Gemini API error ' + resp.status);
+      }
+      const data = await resp.json();
+      let text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      text = text.replace(/```json|```/g, '').trim();
+      // Extract JSON array robustly
+      const s = text.indexOf('[');
+      const e = text.lastIndexOf(']');
+      if (s === -1 || e === -1) throw new Error('No JSON array in Gemini response');
+      text = text.slice(s, e + 1);
+      return JSON.parse(text);
+    }
+
+
+    function renderResults(exam, results) {
+      const totalMax = results.reduce((s, r) => s + r.maxMarks, 0);
+      const totalAwarded = results.reduce((s, r) => s + r.awarded, 0);
+      const pct = Math.round(totalAwarded / totalMax * 100);
+
+      document.getElementById('sc-name').textContent = 'Student · ' + exam.title;
+      document.getElementById('sc-num').textContent = totalAwarded + '/' + totalMax;
+      document.getElementById('sc-total-lbl').textContent = 'out of ' + totalMax + ' marks (' + pct + '%)';
+
+      const gp = document.getElementById('sc-grade');
+      if (pct >= 80) { gp.textContent = 'Grade A · Distinction'; gp.style.cssText = 'background:#d1fae5;color:#065f46;display:inline-block;padding:4px 14px;border-radius:100px;font-size:12px;font-weight:600;margin-top:8px'; }
+      else if (pct >= 60) { gp.textContent = 'Grade B · Merit'; gp.style.cssText = 'background:#dbeafe;color:#1e40af;display:inline-block;padding:4px 14px;border-radius:100px;font-size:12px;font-weight:600;margin-top:8px'; }
+      else if (pct >= 40) { gp.textContent = 'Grade C · Pass'; gp.style.cssText = 'background:#fef3c7;color:#92400e;display:inline-block;padding:4px 14px;border-radius:100px;font-size:12px;font-weight:600;margin-top:8px'; }
+      else { gp.textContent = 'Grade D · Needs Work'; gp.style.cssText = 'background:#fef2f2;color:#b91c1c;display:inline-block;padding:4px 14px;border-radius:100px;font-size:12px;font-weight:600;margin-top:8px'; }
+
+      // Areas to improve
+      const weakAreas = results.filter(r => r.awarded / r.maxMarks < 0.6).map(r => r.improve).filter(Boolean);
+      if (weakAreas.length) {
+        document.getElementById('sc-improve-wrap').style.display = 'block';
+        document.getElementById('sc-improve-list').innerHTML = weakAreas.map(a =>
+          `<div style="font-size:12px;color:#374151;padding:4px 0;border-bottom:1px dashed var(--border-soft);display:flex;gap:6px"><span style="color:var(--warn)">→</span>${a}</div>`
+        ).join('');
+      }
+
+      const list = document.getElementById('res-list');
+      list.innerHTML = '';
+      results.forEach(r => {
+        const q = exam.rubric.find(x => x.id === r.id) || {};
+        const p = Math.round(r.awarded / r.maxMarks * 100);
+        const bc = p >= 80 ? 'var(--accent)' : p >= 60 ? 'var(--info)' : p >= 40 ? 'var(--warn)' : 'var(--danger)';
+        const ansPreview = (studentAnswers[r.id] || '').trim().slice(0, 120) + ((studentAnswers[r.id] || '').length > 120 ? '…' : '');
+        const found = (r.keywordsFound || []).map(k => `<span class="kw-found">✓ ${k}</span>`).join('');
+        const miss = (r.keywordsMissed || []).map(k => `<span class="kw-miss">✗ ${k}</span>`).join('');
+
+        const d = document.createElement('div');
+        d.className = 'res-card';
+        d.innerHTML = `
+      <div class="res-qid">${r.id} · ${q.subject || ''}</div>
+      <div class="res-qtxt">${q.q || ''}</div>
+      ${ansPreview ? `<div class="res-ans-preview">"${ansPreview}"</div>` : ''}
+      <div class="res-marks">
+        <div><span class="res-big">${r.awarded}</span><span style="font-size:13px;color:#bbb"> / ${r.maxMarks}</span></div>
+        <span class="res-pct">${p}%</span>
+      </div>
+      <div class="sbar"><div class="sbar-f" style="width:${p}%;background:${bc}"></div></div>
+      <div class="fb-lbl">Feedback</div>
+      <div class="fb-txt">${r.feedback}</div>
+      ${r.improve ? `<div class="improve-lbl">How to improve</div><div class="improve-area">→ ${r.improve}</div>` : ''}
+      ${found || miss ? `<div style="margin-top:8px">${found}${miss}</div>` : ''}`;
+        list.appendChild(d);
+      });
+    }
+
+    // ── Utilities ────────────────────────────────────────────────────────────────
+    function toB64(file) {
+      return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result.split(',')[1]); r.onerror = rej; r.readAsDataURL(file); });
+    }
+    function showErr(id, msg) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+
+    // ── Drag & drop ──────────────────────────────────────────────────────────────
+    ['t1-drop'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('drag'); });
+      el.addEventListener('dragleave', () => el.classList.remove('drag'));
+      el.addEventListener('drop', e => {
+        e.preventDefault(); el.classList.remove('drag');
+        const f = e.dataTransfer.files[0];
+        if (f && f.type === 'application/pdf') t1File(f);
+      });
+    });
+  </script>
+</body>
+
+</html>
